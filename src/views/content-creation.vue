@@ -38,14 +38,6 @@ const briefFields = computed(() => [
       </template>
     </PageHero>
 
-    <!-- Real numbers -->
-    <div class="stats">
-      <div v-for="s in tm('content.stats')" :key="s.l" class="stat">
-        <div class="n">{{ s.n }}</div>
-        <div class="lab">{{ s.l }}</div>
-      </div>
-    </div>
-
     <!-- Intro: photo + short pitch -->
     <section class="sec intro-sec">
       <div class="intro-copy">
@@ -122,14 +114,6 @@ const briefFields = computed(() => [
 </template>
 
 <style scoped>
-.stats {
-  margin: 60px var(--gutter) 0; border: 1.5px solid var(--ink); border-radius: 24px; display: grid;
-  grid-template-columns: repeat(4, 1fr); overflow: hidden; background: #fff;
-}
-.stat { padding: 26px 22px; border-left: 1.5px solid var(--ink); }
-.stat:first-child { border-left: 0; }
-.n { font-size: 44px; line-height: 1; }
-.stat .lab { display: block; margin-top: 10px; }
 .intro-sec { display: flex; align-items: center; justify-content: center; gap: clamp(40px, 7.6vw, 110px); }
 .intro-photo { order: -1; flex: none; position: relative; width: clamp(300px, 30vw, 420px); height: clamp(300px, 30vw, 420px); border: 1.5px solid var(--ink); border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%; overflow: hidden; background: var(--cream); }
 .intro-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
@@ -174,10 +158,6 @@ const briefFields = computed(() => [
   .intro-photo { order: 1; align-self: center; width: min(300px, 80vw); height: min(300px, 80vw); }
   .intro-lead { font-size: 26px; }
   .intro-text { font-size: 16px; }
-  .stats { display: none; }
-  .stat:nth-child(3) { border-left: 0; }
-  .stat:nth-child(n + 3) { border-top: 1.5px solid var(--ink); }
-  .n { font-size: 34px; }
   .head { flex-direction: column; align-items: flex-start; }
   .reels { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .services, .steps { grid-template-columns: 1fr; }
