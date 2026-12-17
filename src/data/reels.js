@@ -1,8 +1,12 @@
-// Vimeo reels. Content Creation reels are grouped by category (28 videos).
+// Vimeo reels. Content Creation reels are grouped by category (32 videos).
 // Workshop "behind the scenes" reels are shown as silent looping previews.
 const v = (id, h) => `https://player.vimeo.com/video/${id}${h ? '?h=' + h : ''}`
 
 export const CONTENT_REELS = [
+  { cat: 'ugc', url: v('1256101651') },
+  { cat: 'tutorials', url: v('1256102716') },
+  { cat: 'stationery', url: v('1256104254') },
+  { cat: 'lifestyle', url: v('1256104718') },
   { cat: 'tutorials', url: v('1218497342') },
   { cat: 'tutorials', url: v('1218498178') },
   { cat: 'tutorials', url: v('1218498151') },
@@ -54,7 +58,7 @@ export const WORKSHOP_REELS = [
 
 export const BRAND_LOGOS = [
   'alfar.png', 'casanghjulina.jpg', 'costanera.svg', 'dokk1.svg',
-  'lespetitesmaisons.png', 'libristo.png', 'saboresnayate.jpg', 'uhu.png',
+  'lespetitesmaisons.png', 'libristo.png', 'musso.png', 'saboresnayate.jpg', 'uhu.png',
 ]
 
 // Featured video shown at the end of "Past workshops" (16:9).

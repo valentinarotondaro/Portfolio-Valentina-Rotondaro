@@ -34,7 +34,7 @@ const briefFields = computed(() => [
       <template #actions>
         <router-link to="/contact" class="btn pink">{{ t('content.ctaWork') }}</router-link>
         <button type="button" class="btn line" @click="goVideos">{{ t('content.ctaVideos') }} ↓</button>
-        <span class="lab ink">● {{ t('content.open') }}</span>
+        <span class="lab ink avail"><i class="dot" aria-hidden="true"></i>{{ t('content.open') }}</span>
       </template>
     </PageHero>
 
@@ -114,6 +114,10 @@ const briefFields = computed(() => [
 </template>
 
 <style scoped>
+.avail { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #22C55E; flex: none; animation: avail-pulse 2s ease-out infinite; }
+@keyframes avail-pulse { 0% { box-shadow: 0 0 0 0 #22C55E80; } 70%, 100% { box-shadow: 0 0 0 8px #22C55E00; } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
 .intro-sec { display: flex; align-items: center; justify-content: center; gap: clamp(40px, 7.6vw, 110px); }
 .intro-photo { order: -1; flex: none; position: relative; width: clamp(300px, 30vw, 420px); height: clamp(300px, 30vw, 420px); border: 1.5px solid var(--ink); border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%; overflow: hidden; background: var(--cream); }
 .intro-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
